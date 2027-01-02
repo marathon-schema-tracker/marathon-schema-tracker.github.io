@@ -19,15 +19,16 @@
 <meta property="og:image:alt" content="Marathon Schema Tracker logo over darkened Marathon artwork">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Marathon Schema Tracker","url":"https://marathon-schema-tracker.github.io/","description":"Free, unofficial checklist for every schema in Bungie’s Marathon. Search weapons, mods, implants, cores and keys, mark what you own and see what’s missing.","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"about":{"@type":"VideoGame","name":"Marathon","publisher":{"@type":"Organization","name":"Bungie"}}}</script>
-<meta name="claude:search" content="A checklist for tracking which Armory schemas have been unlocked in the game Marathon after the Symbiosis update. Search an item name to see at once which rarities are collected or still needed, then click to log it. Dark game-menu look with lime accents and rarity-coloured tiles; also called a schema checklist, loot tracker or collection log.">
+<meta name="claude:search" content="A checklist for tracking which Armory schemas have been unlocked in the game Marathon after the Symbiosis update. Search an item name to see at once which rarities are owned or still needed, then click to log it. Dark game-menu look with lime accents and rarity-coloured tiles; also called a schema checklist, loot tracker or collection log.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif&family=Sometype+Mono:wght@400..700&display=swap">
 <style>
 :root{--bg:#09090b;--panel:#121316;--tile:#1a1b1f;--tile2:#24262b;--tile3:#3a3c43;--line:#303239;--edge:#5b5f67;
 --hi:#fff;--ink:#eceef0;--soft:#c6c9cf;--dim:#a0a4ad;--on:#000;--lime:#c0fe04;
---c0:#ff4b3e;--p:#ffe52e;--u:#b45cff;--d:#4aa8ff;--e:#0be381;--s:#d3d6da;
+--c0:#ff4b3e;--p:#ffe52e;--u:#b45cff;--d:#4aa8ff;--e:#0be381;--s:#d3d6da;--shot:#15161a;--glow:#a21cf5;
 /* text: hi, ink, soft, dim; --on is text on bright fills. spacing 4-8-12-16-24-32, controls 40 and 48 (44 for touch),
-   type 13-15-18-24-32 plus 12 for item tiles, tabs and keys. weights: 400, 600 for emphasis, 700 for Archivo */
---x1:4px;--x2:8px;--x3:12px;--x4:16px;--x5:24px;--x6:32px;--ctl:40px;--ctl-l:48px;--tap:44px;--r:2px;--t0:12px;--t1:13px;--t2:15px;--t3:18px;--t4:24px;--t5:32px;--page:1680px;--col:240px;--head:80px;--view:calc(100vh - var(--head) - var(--x5) - var(--ctl-l) - var(--x4));
+   type 13-15-18-24-32 plus 12 for item tiles, tabs and keys. weights: 400, 600 for emphasis, 700 for Archivo.
+   corners 2, and 12 for the drop area only. --shot is the background baked into the item pictures, --glow the line round the Auto tracker button */
+--x1:4px;--x2:8px;--x3:12px;--x4:16px;--x5:24px;--x6:32px;--ctl:40px;--ctl-l:48px;--tap:44px;--r:2px;--r-l:12px;--l1:16px;--l2:20px;--l3:24px;--t0:12px;--t1:13px;--t2:15px;--t3:18px;--t4:24px;--t5:32px;--page:1680px;--col:240px;--head:80px;--view:calc(100vh - var(--head) - var(--x5) - var(--ctl-l) - var(--x4));
 --mono:"Sometype Mono",ui-monospace,Consolas,monospace;--ext:Archivo,"Arial Black",sans-serif;--serif:"Instrument Serif","Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:var(--t2)/1.4 var(--mono);overflow-x:clip}
@@ -77,7 +78,7 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1;margin:0}
 .tabs button:hover{background:var(--tile3)}
 .tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{background:var(--lime);color:var(--on)}
 .side h2{font-size:var(--t5);margin-block:var(--x5) var(--x3);text-transform:uppercase}
-.cats button{display:block;width:100%;height:var(--ctl);text-align:start;padding:var(--x2) var(--x2) 0;font-size:var(--t2);line-height:20px}
+.cats button{display:block;width:100%;height:var(--ctl);text-align:start;padding:var(--x2) var(--x2) 0;font-size:var(--t2);line-height:var(--l2)}
 .cats span{display:flex;justify-content:space-between;gap:var(--x2)}
 .cats em{font-style:normal}
 .cats i{display:block;height:2px;background:var(--tile3);margin-top:var(--x1)}
@@ -86,7 +87,7 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1;margin:0}
 .cats [aria-pressed=true],.cats [aria-pressed=true]:hover{background:var(--lime);color:var(--on)}
 .cats [aria-pressed=true] i{background:color-mix(in srgb,var(--on) 25%,transparent)}.cats [aria-pressed=true] i::after{background:var(--on)}
 .rar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--x2);margin-bottom:var(--x5)}
-.rar button{background:var(--tile);border-top:4px solid var(--c);height:var(--ctl-l);padding:0 var(--x3);text-align:start;font-size:var(--t1);line-height:20px;color:var(--soft)}
+.rar button{background:var(--tile);border-top:4px solid var(--c);height:var(--ctl-l);padding:0 var(--x3);text-align:start;font-size:var(--t1);line-height:var(--l2);color:var(--soft)}
 .rar button:hover{background:var(--tile2)}
 .rar b{display:block;color:var(--ink);font-size:var(--t2)}
 .rar [aria-pressed=true],.rar [aria-pressed=true]:hover{background:var(--c);color:var(--on)}.rar [aria-pressed=true] b{color:var(--on)}
@@ -135,22 +136,22 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1;margin:0}
 @container(max-width:389px){.small{--n:3}}
 .tile{background:linear-gradient(200deg,color-mix(in srgb,var(--c) 30%,var(--tile)),var(--tile) 62%);display:flex;flex-direction:column;position:relative;border-radius:var(--r);overflow:hidden}
 .w2{grid-column:span 2}.w4{grid-column:span 4}.h2{grid-row:span 2}
-.tile h3{font:600 var(--t1)/15px var(--mono);letter-spacing:-.04em;margin:0;padding:var(--x1) var(--x1) 0;flex:none;overflow-wrap:break-word}
+.tile h3{font:600 var(--t1)/var(--l1) var(--mono);letter-spacing:-.04em;margin:0;padding:var(--x1) var(--x1) 0;flex:none;overflow-wrap:break-word}
 .w1:not(.h2) h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .w2 h3{padding:var(--x2) var(--x2) 0}
-.h2 h3{font:700 var(--t1)/16px var(--ext);font-stretch:125%;letter-spacing:0}
-.w4 h3{font-size:var(--t2);line-height:20px;padding:var(--x3) var(--x3) 0}
+.h2 h3{font:700 var(--t1)/var(--l1) var(--ext);font-stretch:125%;letter-spacing:0}
+.w4 h3{font-size:var(--t2);line-height:var(--l2);padding:var(--x3) var(--x3) 0}
 /* category symbol, centred between the name and the rarity strip */
 .art{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
 .art svg{width:24px;height:24px;max-height:100%;fill:color-mix(in srgb,var(--c) 75%,var(--hi))}
 .h2 .art svg{width:48px;height:48px}
-.pic{background:linear-gradient(115deg,color-mix(in srgb,var(--c) 26%,#000),#000 62%),var(--pic) bottom var(--strip) center/62% auto no-repeat #15161a;background-blend-mode:screen,normal}
+.pic{background:linear-gradient(115deg,color-mix(in srgb,var(--c) 26%,#000),#000 62%),var(--pic) bottom var(--strip) center/62% auto no-repeat var(--shot);background-blend-mode:screen,normal}
 @container(max-width:489px){.pic{background-size:auto,50% auto}}
 .h2.pic{background-size:auto,80% auto}
 .w1:not(.h2).pic{background-size:auto,auto 48px}
 .pic h3{text-shadow:0 1px 3px #000}
 .segs{display:flex;gap:2px}
-.seg{flex:1;border-top:4px solid var(--c);background:var(--panel);color:var(--soft);height:var(--strip);padding:0 0 4px;font-size:var(--t0);line-height:16px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.seg{flex:1;border-top:4px solid var(--c);background:var(--panel);color:var(--soft);height:var(--strip);padding:0 0 4px;font-size:var(--t0);line-height:var(--l1);font-weight:600;display:flex;align-items:center;justify-content:center}
 @container(max-width:489px){.grid{--strip:var(--ctl)}}
 .seg b{font-weight:400;color:var(--dim)}
 .seg svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:3}
@@ -179,16 +180,16 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1;margin:0}
 .note{color:var(--dim);margin:0 0 var(--x3);max-width:72ch;font-size:var(--t1)}
 .hunt .sec{margin-bottom:var(--x5)}.hunt h2{font-size:var(--t4)}.hunt .sec header span{display:none}.hunt .sec header{height:var(--t4);margin-bottom:var(--x2)}
 </style>
-<div class="mid"><div class="rar" id="rar" role="group" aria-label="Filter by rarity"></div><main id="main" aria-label="Schemas"><!-- replaced by draw(); for crawlers that do not run scripts --><p>A free, unofficial checklist for every schema in Bungie’s Marathon, updated for Symbiosis. Search the full list, mark the schemas you have collected at each rarity, and see which ones are still missing from your Armory.</p><p>It covers weapons, shields, backpacks, consumables, equipment, keys, implants and cores, plus weapon chips, optics, generators, magazines, muzzles, foregrips and specialized mods.</p><p>Your progress is saved in your own browser, with no account needed. Turn on JavaScript to use the tracker.</p></main><div class="bar" id="bar" aria-hidden="true"><i></i></div></div>
+<div class="mid"><div class="rar" id="rar" role="group" aria-label="Filter by rarity"></div><main id="main" aria-label="Schemas"><!-- replaced by draw(); for crawlers that do not run scripts --><p>A free, unofficial checklist for every schema in Bungie’s Marathon, updated for Symbiosis. Search the full list, mark the schemas you own at each rarity, and see which ones are still missing from your Armory.</p><p>It covers weapons, shields, backpacks, consumables, equipment, keys, implants and cores, plus weapon chips, optics, generators, magazines, muzzles, foregrips and specialized mods.</p><p>Your progress is saved in your own browser, with no account needed. Turn on JavaScript to use the tracker.</p></main><div class="bar" id="bar" aria-hidden="true"><i></i></div></div>
 
 <style>
 .log{padding-inline-end:var(--x4);position:sticky;top:calc(var(--head) + var(--x5));align-self:start;padding-inline-start:var(--x6);height:var(--view);overflow-y:auto;scrollbar-width:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='216' fill='none' stroke='%235b5f67' stroke-opacity='.5' stroke-width='1.5'%3E%3Cpath d='M4 8l8 8M12 8l-8 8M4 44h8v8H4zM4 48h8M4 80l8 8M12 80l-8 8M8 115v10M4 117l8 6M12 117l-8 6M4 152l8 8M12 152l-8 8M4 187h3v10H4M12 187H9v10h3'/%3E%3C/svg%3E") 0 0/16px 216px repeat-y}
 .log h2{font:700 var(--t1)/1 var(--ext);font-stretch:125%;text-transform:uppercase;margin:0 0 var(--x3)}
-.log section{margin-bottom:var(--x6)}
+.log section{margin-bottom:var(--x6)}.log section>.act{margin-bottom:0}
 /* five rows show, the rest scroll */
 .recent{position:relative}
 .log ol{--row:var(--ctl);max-height:calc(5*var(--row) + 4*var(--x1));overflow-y:auto;scrollbar-width:none;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--x1)}
-.log li{background:var(--tile);border-inline-start:4px solid var(--c);display:flex;align-items:center;padding-inline-start:var(--x2);font-size:var(--t1);line-height:16px}
+.log li{background:var(--tile);border-inline-start:4px solid var(--c);display:flex;align-items:center;padding-inline-start:var(--x2);font-size:var(--t1);line-height:var(--l1)}
 .log li span{flex:1;padding-block:var(--x1)}.log li b,.log li small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .log li b{font-weight:400}.log li small{color:var(--dim);font-size:var(--t0);text-transform:capitalize}
 .log li button{flex:none;display:grid;place-items:center;align-self:stretch;width:var(--x6);padding:0;color:var(--dim)}.log li button:hover{color:var(--ink);background:var(--tile2)}
@@ -196,12 +197,13 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1;margin:0}
 .log li svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .log p{margin:0 0 var(--x3);color:var(--dim);font-size:var(--t1)}
 .log p a,.log p b{color:var(--ink);font-weight:600}.log p a:hover{color:var(--lime)}
-@media(max-width:1240px){.log{position:static;background:none;height:auto;border-top:1px solid var(--line);padding:var(--x5) 0 0}.log ol{--row:var(--tap);margin-inline-end:var(--x4)}.log .bar{right:0}.log li button{width:var(--tap);min-height:var(--tap)}}
+@media(max-width:1240px){dialog,.log,.msg{--ctl:var(--tap)}.log{position:static;background:none;height:auto;border-top:1px solid var(--line);padding:var(--x5) 0 0}.log ol{--row:var(--tap);margin-inline-end:var(--x4)}.log .bar{right:0}.log li button{width:var(--tap);min-height:var(--tap)}}
 </style>
 <aside class="log" aria-label="Log">
-  <section><h2>Last logged</h2><div class="recent"><ol id="recent"></ol><div class="bar" id="rbar" aria-hidden="true"><i></i></div></div><p id="norecent">Schemas you mark as collected show up here, newest first.</p></section>
-  <section><h2>Add New Schema</h2><p>Add missing schemas that are not on the list.</p><button class="act" id="add">Add schema</button></section>
-  <section><h2>Import / Export</h2><p>Back up your list or move it to another browser. Importing adds to what you have here.</p><button class="act" id="import">Import</button><button class="act" id="export">Export</button><input type="file" id="file" accept=".json" hidden></section>
+  <section><h2>Auto tracker</h2><p>Fill your list from Armory screenshots. They stay on your device.</p><button class="act" id="auto"><i class="orbit" aria-hidden="true"><i></i></i>Add screenshots</button><input type="file" id="shots" accept="image/*" multiple hidden></section>
+  <section><h2>Device sync</h2><p id="y-p"></p><button class="act" id="y-open"></button></section>
+  <section><h2>Add schema</h2><p>Add missing schemas that are not on the list.</p><button class="act" id="add">Add schema</button></section>
+  <section><h2>Last logged</h2><div class="recent"><ol id="recent"></ol><div class="bar" id="rbar" aria-hidden="true"><i></i></div></div><p id="norecent">Schemas you mark as owned show up here, newest first.</p></section>
   <section><h2>Credits</h2><p><a href="https://www.reddit.com/user/UniversalHugIsTaken/" target="_blank" rel="noopener">u/UniversalHugIsTaken</a> for creating the Community Spreadsheet Tracker</p><p><a href="https://www.reddit.com/user/heroh341/" target="_blank" rel="noopener">u/heroh341</a> for creating the Schema Tracker app</p><p><b>Bungie</b> for creating Marathon, the best game of 2026</p></section>
 </aside>
 </div>
@@ -212,32 +214,131 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1;margin:0}
 .k kbd{font:600 var(--t0) var(--mono);border:1px solid var(--dim);border-radius:var(--r);padding:0 var(--x1);margin-inline-end:var(--x2);color:var(--ink)}
 #toast{margin-inline-start:auto;display:flex;align-items:center;gap:var(--x2);text-align:end}
 #toast button{background:var(--lime);color:var(--on);font-weight:600;min-height:var(--ctl);padding:0 var(--x3)}
-/* the message takes the save status's place while it shows */
+/* the message takes the notice's place while it shows */
 #save{color:var(--dim);margin-inline-start:auto}.foot:has(#toast:not(:empty)) #save{display:none}
 #toast:empty{margin-inline-start:calc(-1*var(--x5))}
 @media(max-width:760px){.foot{padding-inline:var(--x3)}}
-@media(max-width:900px){.k{display:none}#toast{margin:0;flex:1;justify-content:space-between;text-align:start}.foot #save:not(.bad){display:none}#toast button{min-height:var(--tap)}}
-dialog{background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-top:4px solid var(--lime);padding:var(--x5);width:min(440px,calc(100vw - 32px))}
+@media(max-width:900px){.k{display:none}#toast{margin:0;flex:1;justify-content:space-between;text-align:start}#toast button{min-height:var(--tap)}}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--edge);padding:var(--x5);width:min(440px,calc(100vw - 32px))}
 dialog::backdrop{background:color-mix(in srgb,var(--on) 72%,transparent)}
-dialog h2{font-size:var(--t5);margin-bottom:var(--x4)}
+dialog h2{font-size:var(--t5);text-transform:uppercase}dialog .act{margin-bottom:0}dialog .act:last-child{margin-inline-end:0}
 dialog label{display:block;margin-bottom:var(--x4);color:var(--soft)}
 dialog input,dialog select{display:block;width:100%;height:var(--ctl-l);background:var(--bg);border:1px solid var(--edge);padding:0 var(--x3);font-size:var(--t3);margin-top:var(--x1);color:var(--ink)}
-dialog .no{color:var(--ink);min-height:var(--ctl);padding:0 var(--x4)}
-#adderr{color:var(--c0);margin:0 0 var(--x3)}
+/* auto tracker: one window, its data-step decides which part shows */
+#scan{width:min(1120px,calc(100vw - 32px));height:min(880px,calc(100dvh - 32px));max-width:none;max-height:none;padding:0;overflow:hidden}
+#s-main{display:flex;flex-direction:column;height:100%}
+#s-main>header{display:flex;align-items:center;justify-content:space-between;gap:var(--x4);padding:var(--x5) var(--x5) var(--x4)}
+#scan h2{outline:0}:is(#scan,#join) h3{font:700 var(--t1)/var(--l1) var(--ext);font-stretch:125%;text-transform:uppercase;margin:0 0 var(--x3)}
+#scan p{margin:0;color:var(--soft);font-size:var(--t2);line-height:var(--l2)}
+.s-x{display:grid;place-items:center;width:var(--ctl);height:var(--ctl);color:var(--soft);border-radius:var(--r)}.s-x:hover{background:var(--tile2);color:var(--ink)}
+.s-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+
+#s-body{flex:1;min-height:0;overflow-y:auto;padding:0 var(--x5) var(--x5);scrollbar-width:thin;scrollbar-color:var(--dim) var(--tile2)}
+#s-main>footer{display:flex;align-items:center;gap:var(--x3);padding:var(--x4) var(--x5);border-top:1px solid var(--line)}
+#s-main>footer p{flex:1}#scan .act{margin:0;white-space:nowrap}#scan #s-stay{margin-inline-end:var(--x2)}#scan .act:disabled{opacity:.4;pointer-events:none}
+#scan:not([data-step=add]) .on-add,#scan:not([data-step=work]) .on-work,#scan:not([data-step=done]) .on-done{display:none}
+.s-eg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--x5);margin-bottom:var(--x5)}
+.s-eg figure{margin:0;--c:var(--lime);font-size:var(--t2);line-height:var(--l2);color:var(--soft)}.s-eg .no-go{--c:var(--c0)}
+.s-eg img{display:block;width:100%;height:auto;border-radius:var(--r)}.s-eg .no-go img{opacity:.6}
+.s-eg figcaption{text-wrap:balance;display:flex;align-items:flex-start;gap:var(--x2);margin-top:var(--x2)}.s-eg b{color:var(--ink)}.s-eg figcaption svg{width:16px;height:16px;margin-top:2px;flex:none;fill:none;stroke:var(--c);stroke-width:3}
+#s-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--x2);width:100%;min-height:176px;padding:var(--x5);background:var(--bg);border:2px dashed var(--edge);border-radius:var(--r-l);color:var(--soft);font-size:var(--t2);line-height:var(--l2)}
+#s-drop b{color:var(--ink);font-size:var(--t3);line-height:var(--l3)}#s-drop svg{width:32px;height:32px;fill:none;stroke:var(--lime);stroke-width:2}
+#s-drop:hover,.drag #s-drop{border-color:var(--lime);background:var(--tile)}
+#s-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:var(--x3);margin-top:var(--x4)}
+#s-shots>div{position:relative;min-width:0;padding:var(--x2);background:var(--tile);border:1px solid var(--line);border-radius:var(--r)}
+#s-shots>div:has([data-shot]:hover){border-color:var(--edge)}
+#s-shots [data-shot]{display:block;width:100%;text-align:start;color:var(--soft);font-size:var(--t1);line-height:var(--l2);cursor:zoom-in}#s-shots [data-shot]:disabled{cursor:default}
+#s-shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg)}
+#s-shots span{display:block;padding:var(--x2) var(--x1) 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-shots [data-drop]{position:absolute;top:0;right:0;display:grid;place-items:center;width:var(--ctl);height:var(--ctl);background:var(--tile2);color:var(--c0)}#s-shots [data-drop]:hover{background:var(--tile3)}
+#s-shots svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+#s-shots .bad img{opacity:.35}#s-shots .bad span{color:var(--c0)}
+.s-work{display:grid;place-content:center;justify-items:center;gap:var(--x5);height:100%;text-align:center}
+.s-look{position:relative;overflow:hidden;width:min(640px,100%);aspect-ratio:16/9;background:var(--bg)}.s-look img{width:100%;height:100%;object-fit:contain;opacity:.6}
+.s-look::after{content:"";position:absolute;inset:0;border-bottom:2px solid var(--lime);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--lime) 24%,transparent));animation:sweep 1.4s linear infinite}
+/* two lines chasing each other round the button, as on the game's Armory button; the square is flattened so they cross every side in equal time */
+#auto{position:relative}.orbit{position:absolute;inset:-3px;pointer-events:none;filter:drop-shadow(0 0 4px var(--glow));clip-path:polygon(evenodd,-16px -16px,calc(100% + 16px) -16px,calc(100% + 16px) calc(100% + 16px),-16px calc(100% + 16px),-16px -16px,3px 3px,calc(100% - 3px) 3px,calc(100% - 3px) calc(100% - 3px),3px calc(100% - 3px),3px 3px)}
+.orbit i{position:absolute;inset:0;padding:3px;border-radius:5px;overflow:clip;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.orbit i::before{content:"";position:absolute;width:150%;aspect-ratio:1;left:-25%;top:50%;--t:translateY(-50%) scaleY(.27);transform:var(--t);background:conic-gradient(transparent,color-mix(in srgb,var(--glow) 35%,transparent) 30%,var(--glow) 42% 50%,transparent 50%,color-mix(in srgb,var(--glow) 35%,transparent) 80%,var(--glow) 92%);animation:orbit 4.5s linear infinite}
+@keyframes orbit{from{transform:var(--t) rotate(0)}to{transform:var(--t) rotate(1turn)}}
+@keyframes sweep{from{transform:translateY(-100%)}to{transform:none}}
+.s-prog{width:min(640px,100%);height:4px;background:var(--tile3)}.s-prog i{display:block;height:100%;background:var(--lime);transform-origin:0 0;transform:scaleX(var(--w,0));transition:transform .3s}
+@media(prefers-reduced-motion:reduce){.s-look::after{animation:none;opacity:0}}
+.s-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:var(--x2)}
+.s-ask{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--x5);background:var(--bg);padding:var(--x4);margin:0 0 var(--x3);border:0;border-radius:var(--r)}
+.s-ask>div:first-child{text-align:center}.s-ask>div:first-child img{width:120px;height:96px;object-fit:contain;background:var(--shot);margin-bottom:var(--x2)}
+.s-ask p b{color:var(--ink)}.s-ask .ok b{color:var(--lime)}
+#s-list section{margin-bottom:var(--x6)}#s-list section>p{margin-bottom:var(--x4)}
+#scan label{display:flex;align-items:center;gap:var(--x3);min-height:56px;margin:0;padding:var(--x1) var(--x3) var(--x1) var(--x1);background:var(--tile);border-inline-start:4px solid var(--c);color:var(--ink);font-size:var(--t1);line-height:var(--l1);cursor:pointer}
+#scan label:hover{background:var(--tile2)}#scan label:has(:checked){background:color-mix(in srgb,var(--c) 22%,var(--tile))}
+#scan .s-all label:not(:has(:checked)){opacity:.5}
+#scan label span{flex:1;min-width:0;padding-inline-start:var(--x2)}#scan label small{display:block;color:var(--dim);font-size:var(--t0)}
+#scan label img{width:72px;height:48px;object-fit:contain;background:var(--shot)}
+#scan input[type=checkbox]{width:16px;height:16px;margin:0;flex:none;accent-color:var(--lime)}
+.s-over{position:absolute;inset:0;background:var(--panel)}.s-over[hidden]{display:none}
+#s-view{position:fixed;display:grid;place-items:center;width:100%;padding:var(--x5);background:color-mix(in srgb,var(--on) 88%,transparent);cursor:zoom-out}
+#s-view img{max-width:100%;max-height:calc(100dvh - 2*var(--x5));min-width:0}
+#s-sure{position:fixed;display:grid;place-items:center;padding:var(--x4);background:color-mix(in srgb,var(--on) 72%,transparent)}
+:is(#auto,#a-go,#s-start,#s-go,#y-new,#y-copy).act{background:var(--lime)}:is(#auto,#a-go,#s-start,#s-go,#y-new,#y-copy).act:hover{background:var(--ink)}
+:is(#s-quit,#y-off,#y-stop).act{background:var(--c0)}:is(#s-quit,#y-off,#y-stop).act:hover{background:color-mix(in srgb,var(--c0) 80%,var(--ink))}
+#s-sure>div{width:min(440px,100%);padding:var(--x5);background:var(--panel);border:1px solid var(--edge)}:is(#s-sure,#y-sure) p{margin:var(--x3) 0 var(--x5)}
+@media(max-width:760px){#scan{width:100vw;height:100dvh;border-inline:0}.s-eg{gap:var(--x3)}#s-drop{min-height:136px}#s-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-ask{grid-template-columns:1fr;gap:var(--x3)}.s-ask>div:first-child{display:flex;align-items:center;gap:var(--x3);text-align:start}.s-ask>div:first-child img{width:72px;height:56px;margin:0}#s-main>footer{flex-wrap:wrap}#s-main>footer p{flex-basis:100%}#s-view{padding:var(--x3)}}
+#adderr,.err{color:var(--c0);margin:0 0 var(--x3)}
+#join{width:min(560px,calc(100vw - 32px))}:is(#join,#dlg) header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--x4)}
+#join h3{margin:0 0 var(--x2)}#join section{padding:var(--x5) 0;border-top:1px solid var(--line)}#join>section:last-child{padding-bottom:0}#join p{margin:0 0 var(--x4);color:var(--soft);font-size:var(--t2);line-height:var(--l2)}
+#join form{display:flex;gap:var(--x2)}#join form .act{margin:0;height:var(--ctl-l);white-space:nowrap}#y-code{flex:1;min-width:0;margin:0;text-transform:uppercase}
+#join .code{font-size:var(--t5);line-height:1.2;font-weight:600;color:var(--ink);user-select:all}#join #y-msg{color:var(--lime)}#join #y-msg.err{color:var(--c0)}
+@media(max-width:520px){#join form{flex-direction:column}#y-code{flex:none}}
 </style>
 <footer class="foot">
   <span class="k"><kbd>/</kbd>Search</span><span class="k"><kbd>Enter</kbd>Log the only match</span><span class="k"><kbd>Esc</kbd>Clear</span><span class="k"><kbd>Ctrl Z</kbd>Undo</span>
-  <span id="save" role="status"></span>
+  <span id="save" role="status">Not associated with Bungie or Marathon.</span>
   <span id="toast" role="status"></span>
 </footer>
 <dialog id="dlg" aria-labelledby="dh"><form id="form">
-  <h2 id="dh">Add a schema</h2>
+  <header><h2 id="dh">Add schema</h2><button class="s-x" type="button" id="a-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
   <label>Name<input id="a-name" maxlength="60" autocomplete="off"></label>
   <label>Category<select id="a-sec"></select></label>
   <label>Rarity<select id="a-rar"></select></label>
   <p id="adderr" role="alert" hidden></p>
-  <button class="act" type="submit">Add schema</button><button class="no" type="button" id="a-no">Cancel</button>
+  <button class="act" type="button" id="a-no">Cancel</button><button class="act" type="submit" id="a-go">Add schema</button>
 </form></dialog>
+<dialog id="join" aria-labelledby="y-h">
+  <header><h2 id="y-h">Sync devices</h2><button class="s-x" id="y-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+  <p id="y-msg" role="status" hidden></p>
+  <div id="y-on">
+    <section><h3>Your sync code</h3><p class="code" id="y-show"></p><p>Enter it on your other devices. Keep it somewhere safe: it can’t be recovered, and anyone who has it can change your list.</p><button class="act" id="y-copy">Copy code</button><button class="act" id="y-off">Stop syncing</button></section>
+  </div>
+  <div id="y-out">
+    <section><h3>Start here</h3><p>Get a short code to keep the same list on all your devices. No account needed.</p><button class="act" id="y-new">Get a code</button></section>
+    <section><h3>Already have a code?</h3><p>The two lists are combined, so nothing you marked here is lost.</p><form><input id="y-code" aria-label="Sync code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"><button class="act" type="submit" id="y-go">Sync this device</button></form></section>
+  </div>
+  <section><h3>Backup file</h3><p>Save your list as a file, or add one you saved before.</p><button class="act" id="export">Export</button><button class="act" id="import">Import</button><input type="file" id="file" accept=".json" hidden></section>
+</dialog>
+<dialog id="y-sure" role="alertdialog" aria-labelledby="y-q"><h2 id="y-q">Stop syncing?</h2><p>This device will stop sharing changes with your other devices. Your list stays here.</p><button class="act" id="y-stay">Go back</button><button class="act" id="y-stop">Stop syncing</button></dialog>
+<dialog id="scan" closedby="none" data-step="add" aria-labelledby="s-h">
+  <div id="s-main">
+    <header><h2 id="s-h" tabindex="-1">Auto tracker</h2><button class="s-x" id="s-no" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+    <div id="s-body">
+      <div class="on-add">
+        <div class="s-eg">
+        <figure><img src="img/shot-armory.webp" width="1040" height="586" alt="The Armory screen, with its list of items for sale"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg><span><b>Do:</b> Upload clear screenshots of the Armory menu</span></figcaption></figure>
+        <figure class="no-go"><img src="img/shot-vault.webp" width="1040" height="586" alt="The Vault screen, with a loadout, backpack and stored weapons"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Don’t:</b> Upload screenshots of your Vault or current loadout</span></figcaption></figure>
+        </div>
+        <button id="s-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg><b>Drop your screenshots here</b><span>or click to choose files</span></button>
+        <div id="s-shots"></div>
+      </div>
+      <div class="on-work s-work"><div class="s-look"><img id="s-now" alt=""></div><div class="s-prog"><i id="s-bar"></i></div></div>
+      <div class="on-done" id="s-list"></div>
+    </div>
+    <footer><p id="s-note" role="status"></p>
+      <button class="act on-add" id="s-start">Start analysis</button>
+      <button class="act on-done" id="s-back">Back to screenshots</button><button class="act on-done" id="s-go">Add</button></footer>
+  </div>
+  <button class="s-over" id="s-view" aria-label="Close the large picture" hidden><img id="s-big" alt="Screenshot, full size"></button>
+  <div class="s-over" id="s-sure" role="alertdialog" aria-labelledby="s-q" hidden><div><h2 id="s-q">Discard changes?</h2><p>Your screenshots and choices here will be lost. Your saved list won’t change.</p><button class="act" id="s-stay">Go back</button><button class="act" id="s-quit">Discard</button></div></div>
+</dialog>
 
 <script>
 {
@@ -326,7 +427,7 @@ const title=s=>/^(CQC|AR|LMG) /.test(s)?s.split(' ')[0]+' '+s.slice(s.indexOf(' 
 const SECS=DATA.map(([n,items])=>({n,id:slug(n),t:title(n),g:GROUPS.findIndex(g=>g[1].test(n)),base:items,icon:ICON.find(i=>i[0].test(n))[1]})).sort((a,b)=>a.g-b.g);
 // head = the section whose heading this one is listed under
 for(const s of SECS){const t=GROUPS[s.g][2];s.head=t?SECS.find(x=>x.g===s.g):s;s.ht=t||s.t}
-let custom={},marks={},view='all',group=-1,rar='',ready=false,db=null,undo=[];
+let custom={},marks={},view='all',group=-1,rar='',undo=[];
 const S=id=>marks[id]?.s||0;
 // flat list of single schemas; id = section/name.rarity
 let ALL=[];
@@ -365,12 +466,12 @@ function search(q){
 // ---------- drawing ----------
 // the game's "in vault" badge marks owned; needed shows nothing, the faded card says it
 const badge=s=>['','<svg viewBox="0 0 19 19" aria-hidden="true"><path d="M17.5 5V3.3L15.7 1.5H3.3L1.5 3.3V15.7L3.3 17.5H15.7L17.5 15.7V14M19 9.5H10M13 5.4L9.9 9.5L13 13.6"/></svg>','<b>N/A</b>'][s];
-function segHTML(x,long){const s=S(x.id);return`<button class="seg r-${x.r} ${['','h','x'][s]}" data-id="${esc(x.id)}" aria-pressed="${s===1}" aria-label="${esc(x.o.n)}, ${RAR[x.r][0]}: ${['needed','collected','unobtainable'][s]}"><span>${RAR[x.r][long?0:1]}</span>${long?badge(s):''}</button>`}
+function segHTML(x,long){const s=S(x.id);return`<button class="seg r-${x.r} ${['','h','x'][s]}" data-id="${esc(x.id)}" aria-pressed="${s===1}" aria-label="${esc(x.o.n)}, ${RAR[x.r][0]}: ${['needed','owned','unobtainable'][s]}"><span>${RAR[x.r][long?0:1]}</span>${long?badge(s):''}</button>`}
 // single-rarity tiles wear their rarity; others wear the best rarity collected so far
 const tint=ids=>{const b=ids.length===1?ids[0]:ids.find(x=>S(x.id)===1);return'r-'+(b?b.r:'n')};
 const art=s=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.icon}"/></svg>`;
 // in-game pictures in img/, named after the card, or after the section as the default for cards without their own
-const PICS=new Set('16xs-ammo-pack 16xs-base-pack 16xs-med-pack 16xs-sneak-pack 24xs-ammo-pack 24xs-base-pack 24xs-med-pack 24xs-sneak-pack 8xs-ammo-pack 8xs-base-pack 8xs-med-pack 8xs-sneak-pack accu-point-barrel accu-point-dampener accu-sight-lens accu-sight-optic adaptive-mag adrenal-converter adrenal-feedback-rounds advanced-ammo-crate advanced-mechanic-s-kit advanced-medical-crate advanced-os-debug advanced-patch-kit advanced-shield-charge air-cooled-chamber ammo-crate amped-up anti-virus-pack ares-rg assassin-cores augmented-capacitors autonomous-emergency-kit back-in-action backdraft balanced-belt balanced-mag balanced-payload balanced-shield balancing-act ballistic-resistance bedside-manner bfm bionic-legs bishop-cores blindside br33-volley-rifle brrt-smg bubble-shield bully-smg cantilever-stock cardio-kick carnage-cartridge ce-tactical-sidearm chain-reaction charge-coupled-optic checkmate chem-grenade chip-grey chip-orange chip-pink chip-purple chip-red chip-white circuit-shield claymore-mine clean-slate clear-eyed-lens cloudfeather-belt cloudfeather-chamber cold-cuts cold-vigilance-scope combat-grip combat-mag compartmental-mag compression-chamber conquest-lmg control-shield copperhead-rf counter-intel covert-recovery crouching-tiger crowd-control cryo-archive-keys d54-battle-pistol daredevil-stock darksight-holo darksight-lens darksight-optic darksight-scope darksight-surveyor demolition-hmg destroyer distance-runner divebomb dr-killjoy drum-mag drum-mag-vector-rounds duck-and-cover duelist-lens duelist-shield dynamo edge-runner efficient-curatives emergency-intel emp-grenade energy-amp energy-harvester energy-reservoir enhanced-ammo-crate enzyme-suppressants escape-artist escape-vector evasive-maneuvers explosive-and-melee-resistance extra-mag far-reach-optic farshot-barrel fast-twitch-fiber fastload-mag feather-mag fight-club finish-the-job flechette-drum flechette-grenade flechette-split-action foundation-shield frag-grenade freeloader frenzy-matrix frost-mine full-auto-selector ghost-muzzle going-dark graceful-landings group-therapy guarded-grip hack-grenade hack-n-slash haptic-feedback hardline-pr heat-grenade heat-siphon helping-hands herd-immunity hi-cap-chamber hi-cap-cylinder hi-cap-heat-sink hi-cap-mag hi-focus-dampener hi-speed-mag hi-velocity-payload hi-zoom-optic hipshot-dampener hipshot-grip hollow-case-rounds hurting-hands immune-response impact-h-ar impact-ping impact-shockwave impulse-brake in-plain-sight inferior-medical-crate infinity-belt inoculation-kit interval-mag ironhold-barrel ironhold-choke kingmaker-mag kkv-9sd knife-fight last-train-out lever-overhaul-interface lockout-muzzle-brake logic-bomb long-range-barrel long-scope longshot lucky-looter m77-assault-rifle magnum-mc magnum-pistol-scope maverick mechanic-s-kit medical-crate mega-belt mega-drive mercy-kit midsight-optic mips-slug-converter misriah-2442 muscular-augments nano-suppressor neural-stabilizer neuro-optic-lens never-there nimble-fingers no-stone-unturned null-grav-chamber null-grav-generator optic-1-4x oracle-lens ordnance-report os-debug outland outland-suppressor outlaw-legacy outpost-keys overcharge-lens overclocked-cooling overclocked-delimiter overclocked-generator overclocked-shield overdrive overrun-ar panacea-kit panic-response parting-gift patch-kit perimeter-keys petty-theft pinata ping pinpoint-barrel precision-barrel precision-choke protector-v1 protector-v2 protector-v3 proximity-sensor q-tap-regen-optic quickdraw-grip quickfire-barrel ram-page-mag range-cylinder rangefinder-lens rangefinder-optic rangefinder-optic-1-3x rat-pack reactive-holster recon recycler regen-matrix reinforced-shields-v1 reinforced-shields-v2 reloader-mag repeater-hpr retaliator-lmg rigidbody-stock risk-reward rocksteady-barrel rodeo-mag savior-complex second-wind self-revive sentinel shield-charge shortwave-scout-optic signal-jammer sleight-of-hand slick-mag smoke-grenade snapshot-grip snapshot-rifling solid-stance sonar-shot spectre-armor spectre-protocol speed-cylinder speed-scout-grip splash-guard sprint-kit stability-cylinder stabilizing-barrel stabilizing-generator stabilizing-mag steady-barrel steady-mag steady-rounds stealth-servos stolen-intel stopping-mag strike-kit stryder-m1t sturdy-brace-grip superior-medical-crate suppression-dampener survival-kit sympathetic-reflex tapered-heat-sink targeting-brace the-first-law thermal-optic thermal-sinks thermal-surge-battery thick-skull thief throwing-knife tox-injectors trailblazer-kit trap-pack triage-cloak triage-cores triple-barrel tru-shot-barrel tuned-generator turbo-belt turbo-chamber turbo-drive turbo-generator twin-tap-hbr twinscope-optic universal-cores v00-zeus-rg v11-punch v17-flamethrower v22-volt-thrower v66-lookout v75-scar v85-circuit-breaker v99-channel-rifle vandal vector-grenade versatile-stock vigilant-grip vigilant-lens vital-intel volt-resistance walk-it-off weighted-barrel wstr-combat-shotgun'.split(' '));
+const PICS=new Set('16xs-ammo-pack 16xs-base-pack 16xs-med-pack 16xs-sneak-pack 24xs-ammo-pack 24xs-base-pack 24xs-med-pack 24xs-sneak-pack 8xs-ammo-pack 8xs-base-pack 8xs-med-pack 8xs-sneak-pack accu-point-barrel accu-point-dampener accu-sight-lens accu-sight-optic adaptive-mag adrenal-converter adrenal-feedback-rounds advanced-ammo-crate advanced-mechanic-s-kit advanced-medical-crate advanced-os-debug advanced-patch-kit advanced-shield-charge air-cooled-chamber ammo-crate amped-up anti-virus-pack ares-rg assassin-cores augmented-capacitors autonomous-emergency-kit back-in-action backdraft balanced-belt balanced-mag balanced-payload balanced-shield balancing-act ballistic-resistance bedside-manner bfm bionic-legs bishop-cores blindside br33-volley-rifle brrt-smg bubble-shield bully-smg cantilever-stock cardio-kick carnage-cartridge ce-tactical-sidearm chain-reaction charge-coupled-optic checkmate chem-grenade chip-grey chip-orange chip-pink chip-purple chip-red chip-white circuit-shield claymore-mine clean-slate clear-eyed-lens cloudfeather-belt cloudfeather-chamber cold-cuts cold-vigilance-scope combat-grip combat-mag compartmental-mag compression-chamber conquest-lmg control-shield copperhead-rf counter-intel covert-recovery crouching-tiger crowd-control cryo-archive-keys d54-battle-pistol daredevil-stock darksight-holo darksight-lens darksight-optic darksight-scope darksight-surveyor demolition-hmg destroyer distance-runner divebomb dr-killjoy dire-marsh-keys drum-mag drum-mag-vector-rounds duck-and-cover duelist-lens duelist-shield dynamo edge-runner efficient-curatives emergency-intel emp-grenade energy-amp energy-harvester energy-reservoir enhanced-ammo-crate enzyme-suppressants escape-artist escape-vector evasive-maneuvers explosive-and-melee-resistance extra-mag far-reach-optic farshot-barrel fast-twitch-fiber fastload-mag feather-mag fight-club finish-the-job flechette-drum flechette-grenade flechette-split-action foundation-shield frag-grenade freeloader frenzy-matrix frost-mine full-auto-selector ghost-muzzle going-dark graceful-landings group-therapy guarded-grip hack-grenade hack-n-slash haptic-feedback hardline-pr heat-grenade heat-siphon helping-hands herd-immunity hi-cap-chamber hi-cap-cylinder hi-cap-heat-sink hi-cap-mag hi-focus-dampener hi-speed-mag hi-velocity-payload hi-zoom-optic hipshot-dampener hipshot-grip hollow-case-rounds hurting-hands immune-response impact-h-ar impact-ping impact-shockwave impulse-brake in-plain-sight inferior-medical-crate infinity-belt inoculation-kit interval-mag ironhold-barrel ironhold-choke kingmaker-mag kkv-9sd knife-fight last-train-out lever-overhaul-interface lockout-muzzle-brake logic-bomb long-range-barrel long-scope longshot lucky-looter m77-assault-rifle magnum-mc magnum-pistol-scope maverick mechanic-s-kit medical-crate mega-belt mega-drive mercy-kit midsight-optic mips-slug-converter misriah-2442 muscular-augments nano-suppressor neural-stabilizer neuro-optic-lens never-there nimble-fingers no-stone-unturned null-grav-chamber null-grav-generator optic-1-4x oracle-lens ordnance-report os-debug outland outland-suppressor outlaw-legacy outpost-keys overcharge-lens overclocked-cooling overclocked-delimiter overclocked-generator overclocked-shield overdrive overrun-ar panacea-kit panic-response parting-gift patch-kit perimeter-keys petty-theft pinata ping pinpoint-barrel precision-barrel precision-choke protector-v1 protector-v2 protector-v3 proximity-sensor q-tap-regen-optic quickdraw-grip quickfire-barrel ram-page-mag range-cylinder rangefinder-lens rangefinder-optic rangefinder-optic-1-3x rat-pack reactive-holster recon recycler regen-matrix reinforced-shields-v1 reinforced-shields-v2 reloader-mag repeater-hpr retaliator-lmg rigidbody-stock risk-reward rocksteady-barrel rodeo-mag savior-complex second-wind self-revive sentinel shield-charge shortwave-scout-optic signal-jammer sleight-of-hand slick-mag smoke-grenade snapshot-grip snapshot-rifling solid-stance sonar-shot spectre-armor spectre-protocol speed-cylinder speed-scout-grip splash-guard sprint-kit stability-cylinder stabilizing-barrel stabilizing-generator stabilizing-mag steady-barrel steady-mag steady-rounds stealth-servos stolen-intel stopping-mag strike-kit stryder-m1t sturdy-brace-grip superior-medical-crate suppression-dampener survival-kit sympathetic-reflex tapered-heat-sink targeting-brace the-first-law thermal-optic thermal-sinks thermal-surge-battery thick-skull thief throwing-knife tox-injectors trailblazer-kit trap-pack triage-cloak triage-cores triple-barrel tru-shot-barrel tuned-generator turbo-belt turbo-chamber turbo-drive turbo-generator twin-tap-hbr twinscope-optic universal-cores v00-zeus-rg v11-punch v17-flamethrower v22-volt-thrower v66-lookout v75-scar v85-circuit-breaker v99-channel-rifle vandal vector-grenade versatile-stock vigilant-grip vigilant-lens vital-intel volt-resistance walk-it-off weighted-barrel wstr-combat-shotgun'.split(' '));
 // chips share a few designs; tiers I to III share one picture, and so do a pack and its + version
 const CHIP={};Object.entries({purple:'brain-freeze hurricane nervous-energy punishment reckless-behavior reverse-card afterburner common-enemy last-resort refocuser scrapyard sucker-punch torch-bug trigger-discipline alarmist battle-runner buffer-overflow exterminator ghillie-suit insurrection urgent-care',orange:'blue-blood circuit-tracers stack-overflow the-hourglass rocket-start bounty-hunter chaos-theory background-process five-finger-discount rorschach-test',white:'alternating-current tactical-scrape toxic-replicator bushwhack clarity exit-buddy hacker-surge self-sharpening slip-protocol cycling-strike entomologist eyes-on-fire secret-compartment trick-reload heat-sink insurance-plan optimal-prime',pink:'mini-jammer testament bits-per-second ornithologist swarm-directive endless-runner insomniac',grey:'see-ya opportunist cloudborn keyboard-warrior',red:'ego-challenge'}).forEach(([c,n])=>n.split(' ').forEach(k=>CHIP[k]='chip-'+c));
 const pic=(o,s)=>{const k=slug(o.n);return[k,k.replace(/(-i+|plus)$/,''),CHIP[k],s.id].find(x=>PICS.has(x))};
@@ -391,8 +492,8 @@ function draw(){
   const by=new Map();for(const x of list){const s=x.s.head;if(!by.has(s))by.set(s,new Map());const m=by.get(s);if(!m.has(x.o))m.set(x.o,[]);m.get(x.o).push(x)}
   let h='';
   if(!list.length){
-    if(q)h=`<div class="msg"><h2>No schema called \u201c${esc(q)}\u201d</h2><p>Check the spelling${rar?', or turn off the '+RAR[rar][0]+' filter':''}. If it\u2019s a new item, add it to the list.</p><button data-add="1">Add a schema</button></div>`;
-    else if(view==='have')h='<div class="msg"><h2>Nothing collected here yet</h2><p>Search for a schema you own and click its rarity to log it.</p><button data-v="all" data-reset="1">Show all schemas</button></div>';
+    if(q)h=`<div class="msg"><h2>No schema called \u201c${esc(q)}\u201d</h2><p>Check the spelling${rar?', or turn off the '+RAR[rar][0]+' filter':''}. If it\u2019s a new item, add it to the list.</p><button data-add="1">Add schema</button></div>`;
+    else if(view==='have')h='<div class="msg"><h2>Nothing owned here yet</h2><p>Search for a schema you own and click its rarity to log it.</p><button data-v="all" data-reset="1">Show all schemas</button></div>';
     else h='<div class="msg"><h2>No items found</h2><p>Try changing your filters.</p><button data-v="all" data-reset="1">Show all schemas</button></div>';
   }else{
     if(near)h+=`<p class="note">No exact match for \u201c${esc(q)}\u201d. Closest names:</p>`;
@@ -420,53 +521,74 @@ function patch(id,pop){const e=[...document.querySelectorAll('.seg')].find(b=>b.
 function mark(id,s,{quiet}={}){
   const prev=marks[id]||{s:0,t:0},x=MAP.get(id);if(!x)return;
   marks[id]={s,t:s?Date.now():0};if(!quiet)undo.push([id,prev]);
-  patch(id,s===1);counts();store(id);if(s===1)$('recent').scrollTop=0;
+  patch(id,s===1);counts();save([id]);if(s===1)$('recent').scrollTop=0;
   const nm=x.o.n+', '+RAR[x.r][0].toLowerCase();
-  toast(quiet?'Undone: '+nm:['Unmarked ','Collected ','Unobtainable: '][s]+nm,!quiet);
+  toast(quiet?'Undone: '+nm:['Unmarked ','Owned: ','Unobtainable: '][s]+nm,!quiet&&s!==1); // a schema just marked as owned has its own undo in Last logged
 }
-function unDo(){const u=undo.pop();if(!u)return;const[id,p]=u;mark(id,p.s,{quiet:true});if(p.t){marks[id].t=p.t;counts();store(id)}}
+function unDo(){const u=undo.pop();if(!u)return;if(Array.isArray(u[0])){putAll(u);return toast('Undone: '+num(u.length))}const[id,p]=u;mark(id,p.s,{quiet:true});if(p.t){marks[id].t=p.t;counts();save([id])}}
 let tt;function toast(m,u){clearTimeout(tt);const t=$('toast');t.textContent=m;if(u){const b=document.createElement('button');b.textContent='Undo';b.onclick=unDo;t.append(b)}tt=setTimeout(()=>t.textContent='',8000)}
 
 // ---------- saving ----------
-// marks/<section> = {m:{"name.rarity":{s,t}}}; custom/<id> = {name,sec,rar}
-const LS='schema-tracker-v1',dirty=new Map(),busy=new Map(),known=new Set();
-const local=()=>{try{localStorage.setItem(LS,JSON.stringify({marks,custom,pend:[...dirty.values(),...busy.values()].flatMap(s=>[...s])}))}catch{}};
-const say=(t,bad)=>{$('save').textContent=t;$('save').classList.toggle('bad',!!bad)};
-function queue(id){const sec=id.slice(0,id.indexOf('/'));if(!dirty.has(sec))dirty.set(sec,new Set());dirty.get(sec).add(id);return sec}
-function store(id){const sec=queue(id);local();flush(sec)}
-async function flush(sec,tries=0){
-  if(!db||!ready||busy.has(sec)||!dirty.get(sec)?.size)return;
-  const ids=[...dirty.get(sec)];busy.set(sec,ids);dirty.get(sec).clear();say('Saving');
-  const m={};for(const i of ids)m[i.slice(sec.length+1)]={...marks[i]};
-  try{const d=db.doc('marks/'+sec);if(known.has(sec))await d.update({m});else{await d.set({m});known.add(sec)}busy.delete(sec);local();if(!busy.size)say('Saved')}
-  catch(e){busy.delete(sec);ids.forEach(i=>dirty.get(sec).add(i));
-    if(e?.code==='unavailable'&&tries<3){setTimeout(()=>flush(sec,tries+1),1200+Math.random()*1200);return}
-    say('Not saved online. Your last changes are kept in this browser.',true);return}
-  flush(sec);
+// marks/<id> = {s: 1 owned, t: when it was collected, u: when it last changed}; custom/<id> = {name,sec,rar,u}; gone/<id> = when a custom schema was removed
+// link = {code,v}: the sync code and the version this device has seen; dirty = there are changes the other devices have not got
+const LS='schema-tracker-v1',API='https://schema-sync.marathon-schema-tracker.workers.dev';
+let gone={},link=null,dirty=false,rev=0,busy=false,timer;
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify({marks,custom,gone,link,dirty}))}catch{}};
+const say=(t='Not associated with Bungie or Marathon.')=>{$('save').textContent=t}; // sync problems take the notice's place until they clear
+function save(ids=[]){const u=Date.now();for(const i of ids)marks[i].u=u;dirty=true;rev++;local();if(link)later(1500)}
+function load(){try{const l=JSON.parse(localStorage.getItem(LS)||'{}');marks=l.marks||{};custom=l.custom||{};gone=l.gone||{};link=l.link||null;dirty=!!l.dirty}catch{}}
+const redraw=()=>{build();MAP=byId();draw()};
+// a schema from a file or another device can hold anything, so every part is checked
+function checked(c){const name=String(c?.name||'').trim().toUpperCase().replace(/\s+/g,' ').slice(0,60),sec=c?.sec,rar=c?.rar;
+  return slug(name)&&SECS.some(s=>s.id===sec)&&Object.keys(RAR).includes(rar)?[sec+'.'+slug(name)+'.'+rar,{name,sec,rar}]:[]}
+// joins another device's list with this one: for each schema the latest change wins
+function merge(l){
+  const age=m=>m?.u||m?.t||0,has=(o,k)=>Object.hasOwn(o||{},k);
+  for(const[id,m]of Object.entries(l.marks||{})){if(!/^[a-z0-9-]+\/[a-z0-9-]+\.[a-z]$/.test(id)||![0,1,2].includes(m?.s))continue;
+    const n={s:m.s,t:+m.t||0,u:+m.u||+m.t||0},d=age(n)-age(marks[id]);if(!marks[id]||d>0||(!d&&n.s>marks[id].s))marks[id]=n}
+  for(const c of Object.values(l.custom||{})){const[k,n]=checked(c),u=+c?.u||0;if(k&&(!custom[k]||u>(custom[k].u||0)))custom[k]={...n,u}}
+  for(const[k,t]of Object.entries(l.gone||{}))if(/^[a-z0-9.-]+$/.test(k)&&+t>(gone[k]||0))gone[k]=+t;
+  for(const k in gone)if(custom[k]&&(custom[k].u||0)<=gone[k])delete custom[k];
+  dirty=Object.keys(marks).some(i=>(has(l.marks,i)?l.marks[i]?.s:0)!==marks[i].s)||Object.keys(custom).some(k=>!has(l.custom,k))||Object.keys(gone).some(k=>!has(l.gone,k));
 }
-async function connect(){
-  let d=null;try{d=await window.claude?.use?.('db')}catch{}
-  if(!d){say('Saving in this browser only',true);return}
-  db=d;
-  const timer=setTimeout(()=>say('Can\u2019t reach your saved list yet',true),10000);
-  const fail=()=>{clearTimeout(timer);say('Online saving stopped. Reopen the page to reconnect.',true)};
-  db.collection('marks').onSnapshot(sn=>{
-    const fresh={};
-    for(const c of sn.docs){const m=c.data()?.m||{};for(const k in m)if(m[k])fresh[c.id+'/'+k]={s:+m[k].s||0,t:+m[k].t||0}}
-    if(sn.metadata.fromCache&&!ready)return;
-    for(const c of sn.docs)known.add(c.id);
-    for(const [sec,set] of dirty)for(const i of set)fresh[i]=marks[i];
-    for(const ids of busy.values())for(const i of ids)fresh[i]=marks[i];
-    const ch=[...new Set([...Object.keys(fresh),...Object.keys(marks)])].filter(i=>(fresh[i]?.s||0)!==S(i));
-    marks=fresh;local();
-    if(!ready){ready=true;clearTimeout(timer);say('Saved');draw();for(const s of dirty.keys())flush(s)}
-    else if(ch.length){ch.forEach(i=>patch(i));counts()}
-  },fail);
-  db.collection('custom').onSnapshot(sn=>{
-    if(sn.metadata.fromCache&&!sn.docs.length)return;
-    const c={};for(const x of sn.docs)c[x.id]=x.data();
-    if(JSON.stringify(c)!==JSON.stringify(custom)){custom=c;local();build();MAP=byId();draw()}
-  },fail);
+async function call(b){const r=await fetch(API,{method:'POST',body:JSON.stringify(b),signal:AbortSignal.timeout(15000)});if(!r.ok&&r.status!==409)throw Object.assign(Error(),{status:r.status});return r.json()}
+const later=ms=>{clearTimeout(timer);timer=setTimeout(syncUp,ms)};
+async function syncUp(){
+  if(!link||busy)return;busy=true;clearTimeout(timer);let wait=0;
+  try{
+    for(let n=0;n<5;n++){
+      const was=link,sent=rev,j=await call({code:link.code,v:link.v,...(dirty?{list:{marks,custom,gone}}:{})});
+      if(link!==was)break;
+      link.v=j.v;if(j.list){merge(j.list);redraw()}else if(sent===rev)dirty=false;
+      local();if(!dirty)break;
+    }
+    if(link)say();if(dirty)wait=3000;
+  }catch(e){
+    if(e.status===404)say('This sync code no longer works. Saving in this browser only.');
+    else{say('Can\u2019t sync right now. Your changes are kept in this browser.');wait=60000}}
+  busy=false;if(link&&wait)later(wait);
+}
+const shown5=c=>c.slice(0,5)+'-'+c.slice(5);
+const tell=(m='',bad)=>{$('y-msg').textContent=m;$('y-msg').hidden=!m;$('y-msg').classList.toggle('err',!!bad)};
+function drawLink(){
+  $('y-p').textContent=link?'This device is synced. Your code and backups are in here.':'Save your tracking between devices, no login required.';
+  $('y-open').textContent=link?'Manage sync':'Sync devices';
+  $('y-on').hidden=!link;$('y-out').hidden=!!link;$('y-show').textContent=link?shown5(link.code):'';$('y-copy').textContent='Copy code';
+  if(!link)say();
+}
+async function newCode(){
+  const b=$('y-new'),sent=rev;b.disabled=true;tell();
+  try{const j=await call({list:{marks,custom,gone}});link={code:j.code,v:j.v};dirty=sent!==rev;local();drawLink();$('y-copy').focus();say();if(dirty)later(1500)}
+  catch(e){tell(e.status===429?'You can get 3 new codes a day. Use one you already have, or try again tomorrow.':'Couldn\u2019t get a code. Check your connection and try again.',true)}
+  b.disabled=false;
+}
+async function join(){
+  const code=$('y-code').value.toUpperCase().replace(/[^A-Z0-9]/g,''),err=m=>{tell(m,true);$('y-code').focus()};
+  if(code.length!==10)return err('A code has 10 letters and numbers.');
+  $('y-go').disabled=true;
+  try{const j=await call({code,v:0});link={code,v:j.v};merge(j.list);local();redraw();drawLink();$('y-copy').focus();tell('This device is now synced.');say();if(dirty)syncUp()}
+  catch(e){err(e.status===404?'That code doesn\u2019t exist. Check it and try again.':e.status===429?'Too many tries. Wait a minute and try again.':'Couldn\u2019t connect. Check your connection and try again.')}
+  $('y-go').disabled=false;
 }
 
 // ---------- import and export ----------
@@ -483,23 +605,223 @@ function exportList(){
 function importList(text){
   let l;try{l=JSON.parse(text)}catch{}
   if(l?.app!==LS)return toast('That file isn\u2019t a list exported from this app');
-  let added=0,n=0;const secs=new Set();
+  let added=0,n=0;const ids=[];
   for(const c of Object.values(l.custom||{})){
-    const name=String(c?.name||'').trim().toUpperCase().replace(/\s+/g,' ').slice(0,60),sec=c?.sec,r=c?.rar,key=slug(name)+'.'+r,cid=sec+'.'+key;
-    if(!slug(name)||!SECS.some(s=>s.id===sec)||!Object.keys(RAR).includes(r)||MAP.has(sec+'/'+key)||custom[cid])continue;
-    custom[cid]={name,sec,rar:r};added++;
-    db?.doc('custom/'+cid).set({name,sec,rar:r}).catch(()=>say('Not saved online',true));
+    const[k,c2]=checked(c);if(!k||MAP.has(k.replace('.','/'))||custom[k])continue;
+    custom[k]={...c2,u:Date.now()};added++;
   }
   build();MAP=byId();
   for(const [id,m] of Object.entries(l.marks||{})){
     if(!MAP.has(id)||(m?.s!==1&&m?.s!==2)||S(id)===m.s)continue;
     const t=Math.min(+m.t||0,Date.now());
     if(S(id)&&marks[id].t>=t)continue;
-    marks[id]={s:m.s,t};secs.add(queue(id));n++;
+    marks[id]={s:m.s,t};ids.push(id);n++;
   }
-  local();draw();secs.forEach(s=>flush(s));
+  save(ids);draw();
   toast(n||added?'Imported '+num(n)+(added?' and added '+added+' new to the list':''):'Everything in that file is already here');
 }
+
+// ---------- auto tracker ----------
+// Armory tiles sit on a fixed grid at 2560x1440: eight columns 107px apart, and our pictures were cut at this same size.
+const TAG={p:[250,225,20],u:[170,33,226],d:[50,145,235],e:[3,218,110],s:[177,177,185],free:[166,228,5]};
+const hueOf=(c,keys)=>{const n=v=>{const m=Math.max(...v)||1;return v.map(x=>x/m)},a=n(c);return keys.map(k=>[k,Math.hypot(...n(TAG[k]).map((v,i)=>v-a[i]))]).sort((x,y)=>x[1]-y[1])[0]};
+function findTiles(shot){
+  const{data:d,width:W,x0=704,cols=8,top=318,end=1230,slack=0}=shot;
+  const avg=(x,y,w,h)=>{const s=[0,0,0];for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)for(let k=0;k<3;k++)s[k]+=d[(j*W+i)*4+k];return s.map(v=>v/w/h)};
+  const out=[],rarity=(a,x,y)=>{
+    let[r,q]=hueOf(Math.max(...a)<90?a.map(v=>Math.max(0,v-10)):a,Object.keys(TAG));if(q>.3+slack/100)return; // dimmed tiles (sold out, still owned) sit on a faint haze
+    if(r==='free'){const b=avg(x+4,y+34,8,16),lo=Math.min(...b);r=Math.max(...b)-lo<7?'s':hueOf(b.map(v=>v-lo*.8),['p','u','d','e'])[0]}
+    return r};
+  if(slack)for(const{x,y,h}of findTags(shot)){ // a photo is never perfectly straight: trust each bright tag's own corner over the grid
+    const c=Math.round((x-x0)/107);if(c<0||c>=cols||Math.abs(x-x0-c*107)>30||h<17||h>38||y<0||y>end)continue;
+    const r=rarity(avg(x+3,y+5,4,14),x,y);if(r)out.push({x,y,r,dim:false})}
+  const tags=out.slice();
+  for(let c=0;c<cols;c++)for(let x=x0+107*c,y=top;y<end;y++){
+    const a=avg(x+1,y+2,5,20),m=Math.max(...a);if(m<22)continue;
+    const up=Math.max(...avg(x+1,y-4,5,3)),dn=avg(x+1,y+28,5,6);
+    if(up>16+slack||m<1.5*Math.max(...dn))continue;
+    if([0,4,8,12,16].some(r=>[1,3.5].some(q=>avg(x+Math.floor(q),y+2+r,2,4).some((p,i)=>Math.abs(p-a[i])>.12*m+6+slack))))continue; // one flat colour, unlike text
+    let t=y;while(Math.max(...avg(x+1,t,5,1))<.6*m)t++;
+    const r=rarity(a,x,t);if(!r)continue;
+    if(tags.some(q=>Math.abs(q.x-x)<50&&Math.abs(q.y-t)<50)){y=t+20;continue}
+    out.push({x,y:t,r,dim:m<90});y=t+50;
+  }
+  return out;
+}
+const Q=3; // compare at a third of full size
+function shrink({data:d,width:W,height:H},x0,y0,w,h,sx=Q,sy=sx){
+  const o=new Float32Array(w*h*3);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const xa=Math.round(x0+i*sx),xb=Math.max(xa+1,Math.round(x0+(i+1)*sx)),ya=Math.round(y0+j*sy),yb=Math.max(ya+1,Math.round(y0+(j+1)*sy));let n=0,r=0,g=0,b=0;
+    for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++){if(x<0||y<0||x>=W||y>=H){r+=21;g+=22;b+=26}else{const k=(y*W+x)*4;r+=d[k];g+=d[k+1];b+=d[k+2]}n++}
+    const k=(j*w+i)*3;o[k]=r/n;o[k+1]=g/n;o[k+2]=b/n}
+  return o;
+}
+// pictures from the inspect screen are bigger than a tile: try them at a few sizes
+function prepare(img,w,h){const tw=Math.round(w/Q),th=Math.round(h/Q);
+  if(img.width===w&&img.height===h)return[shrink(img,0,0,tw,th)];
+  return[.86,.98,1,1.16].flatMap(k=>[0,8].map(oy=>{const s=Math.max(img.width/w,img.height/h)*Q/k;return shrink(img,(img.width-tw*s)/2,(img.height-th*s)/2-oy*s/Q,tw,th,s)}))}
+// how alike two pictures are, ignoring brightness; the price tag and the corner badge do not count
+function alike(a,b,w,h){
+  let n=0,sa=0,sb=0,aa=0,bb=0,ab=0;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){if((j<10&&i<(w>33?42:30))||(w<34&&i<10&&j>21)||j>h-2)continue;
+    for(let c=0;c<3;c++){const k=(j*w+i)*3+c,p=a[k],q=b[k];n++;sa+=p;sb+=q;aa+=p*p;bb+=q*q;ab+=p*q}}
+  return(ab-sa*sb/n)/Math.sqrt((aa-sa*sa/n)*(bb-sb*sb/n)||1)}
+function score(shot,t,ref){let best=-1;const w=Math.round(ref.w/Q),h=Math.round(ref.h/Q);
+  const g=shot.slack?4:2;for(let dy=-g;dy<=g;dy+=2)for(let dx=-g;dx<=g;dx+=2){const k=t.x+dx+','+(t.y+dy)+','+w+','+h;const a=(shot.memo??=new Map()).get(k)||shrink(shot,t.x+dx,t.y+dy,w,h);shot.memo.set(k,a);for(const v of ref.v)best=Math.max(best,alike(a,v,w,h))}
+  return best}
+// ---- any other picture (ultrawide, cropped, a phone photo): find the price tags, work out the grid they sit on, straighten it
+function findTags({data:d,width:W,height:H}){
+  const N=W*H,hist=new Uint32Array(256),k=new Uint8Array(N),out=[];
+  for(let i=0;i<N;i++)hist[Math.max(d[i*4],d[i*4+1],d[i*4+2])]++;
+  let wl=255,n=0;while(wl>60&&(n+=hist[wl])<N*.003)wl--;
+  for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2],m=Math.max(r,g,b),c=m-Math.min(r,g,b);if(m<.4*wl)continue;
+    if(c>.42*m){const h=60*(m===r?((g-b)/c+6)%6:m===g?(b-r)/c+2:(r-g)/c+4);k[i]=h>40&&h<95?1:h>110&&h<178?2:h>185&&h<238?3:h>250&&h<325?4:0}
+    else if(c<.25*m&&m>.5*wl)k[i]=5}
+  const st=new Int32Array(N);
+  for(let i=0;i<N;i++){const q=k[i];if(!q)continue;
+    let t=0,a=0,x0=W,x1=0,y0=H,y1=0,best=1e9,cx=0,cy=0;st[t++]=i;k[i]=0;
+    while(t){const j=st[--t],x=j%W,y=(j-x)/W;a++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(x+y<best){best=x+y;cx=x;cy=y}
+      for(let v=Math.max(0,y-1);v<=y+1&&v<H;v++)for(let u=Math.max(0,x-1);u<=x+1&&u<W;u++){const z=v*W+u;if(k[z]===q){k[z]=0;st[t++]=z}}}
+    const w=x1-x0+1,h=y1-y0+1;if(h>5&&h<H/6&&w>1.3*h&&w<4.8*h&&a>.5*w*h)out.push({x:cx,y:cy,w,h})}
+  return out.sort((a,b)=>b.h-a.h).slice(0,160);
+}
+// least squares for a grid-to-picture mapping: 8 numbers with perspective, 6 without
+function fitGrid(pts,persp){
+  const n=persp?8:6,A=Array.from({length:n},()=>new Float64Array(n+1));
+  for(const[i,j,x,y]of pts)for(const[r,v]of[[[i,j,1,0,0,0,-i*x,-j*x],x],[[0,0,0,i,j,1,-i*y,-j*y],y]])for(let a=0;a<n;a++){for(let b=0;b<n;b++)A[a][b]+=r[a]*r[b];A[a][n]+=r[a]*v}
+  for(let c=0;c<n;c++){let m=c;for(let r=c;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;if(Math.abs(A[m][c])<1e-9)return null;[A[c],A[m]]=[A[m],A[c]];
+    for(let r=0;r<n;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let b=c;b<=n;b++)A[r][b]-=f*A[c][b]}}
+  const h=A.map((r,i)=>r[n]/r[i]);return persp?[...h,1]:[...h,0,0,1];
+}
+const place=(m,i,j)=>{const w=m[6]*i+m[7]*j+m[8];return[(m[0]*i+m[1]*j+m[2])/w,(m[3]*i+m[4]*j+m[5])/w]};
+const invert=([a,b,c,d,e,f,g,h,i])=>[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d];
+function findGrid(tags){
+  let best=null;
+  const cells=(m,reach,tol)=>{const v=invert(m),o=new Map();for(const t of tags){const[i,j]=place(v,t.x,t.y),a=Math.round(i),b=Math.round(j),e=Math.hypot(i-a,j-b);if(Math.hypot(a,b)>reach||e>tol)continue;const k=a+','+b;if(!o.has(k)||o.get(k)[4]>e)o.set(k,[a,b,t.x,t.y,e])}return[...o.values()]};
+  for(const a of tags)for(const b of tags){if(b.x<=a.x)continue; // two tags in a row guess the grid; a tag is 26 high where the grid step is 107
+    const dx=b.x-a.x,dy=b.y-a.y,p=(a.h-a.w*Math.abs(dy/dx))*107/26,n=Math.round(dx/p);if(n<1||n>4||Math.abs(dy)>.3*dx||Math.abs(b.h-a.h)>.3*a.h||Math.abs(dx/n/p-1)>.2)continue;
+    const u=dx/n,v=dy/n,m=[u,-v,a.x,v,u,a.y,0,0,1],c=cells(m,5,.14);if(!best||c.length>best.c.length)best={m,c}}
+  if(!best||best.c.length<3)return null;
+  let{m,c}=best;
+  for(const reach of[5,7,10,14,20,20]){
+    const is=new Set(c.map(q=>q[0])),js=new Set(c.map(q=>q[1]));
+    const f=is.size>1&&js.size>1&&c.length>3?fitGrid(c,c.length>11&&is.size>3&&js.size>2):null;if(f)m=f;
+    const d=cells(m,reach,.16);if(d.length<3)break;c=d}
+  return{m,c,step:Math.hypot(...place(m,1,0).map((v,i)=>v-place(m,0,0)[i]))};
+}
+function straighten({data:d,width:W,height:H},m,c){
+  const inside=(i,j)=>{const[x,y]=place(m,i,j);return x>-5&&y>-5&&x<W+5&&y<H+5},is=c.map(q=>q[0]),js=c.map(q=>q[1]);
+  const midJ=js[js.length>>1],midI=is[is.length>>1];
+  let a=Math.min(...is),b=Math.max(...is),t=Math.min(...js),e=Math.max(...js);
+  const a0=a,b0=b;while(a>b0-7&&inside(a-1,midJ))a--;while(b<a0+7&&inside(b+1,midJ))b++;for(let n=0;n<4&&inside(midI,t-1);n++)t--;for(let n=0;n<4&&inside(midI,e+1);n++)e++;
+  const M=12,w=(b-a+1)*107+110+M,h=(e-t+1)*107+110+M,o=new Uint8ClampedArray(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const[u,v]=place(m,a+(x-M)/107,t+(y-M)/107),p=(y*w+x)*4;o[p+3]=255;if(!(u>=0&&v>=0&&u<W-1&&v<H-1))continue;
+    const x0=u|0,y0=v|0,fx=u-x0,fy=v-y0,q=(y0*W+x0)*4;for(let k=0;k<3;k++)o[p+k]=(d[q+k]*(1-fx)+d[q+4+k]*fx)*(1-fy)+(d[q+W*4+k]*(1-fx)+d[q+W*4+4+k]*fx)*fy}
+  // a photo has grey blacks and dull whites: stretch them back
+  const lo=[0,1,2].map(k=>{const g=new Uint32Array(256);for(let i=k;i<o.length;i+=4)g[o[i]]++;let n=0,v=0;while((n+=g[v])<w*h*.05)v++;return v}),g=new Uint32Array(256);
+  for(let i=0;i<o.length;i+=4)g[Math.max(o[i]-lo[0],o[i+1]-lo[1],o[i+2]-lo[2])]++;
+  let hi=255,n=0;while(hi>40&&(n+=g[hi])<w*h*.004)hi--;
+  for(let i=0;i<o.length;i+=4)for(let k=0;k<3;k++)o[i+k]=5+Math.max(0,o[i+k]-lo[k])*220/hi;
+  return{data:o,width:w,height:h,x0:M,cols:b-a+1,top:M-6,end:h-40,bottom:h,slack:10};
+}
+// get(w,h) gives the picture's pixels at that size
+function readPicture(W,H,get,refs){
+  const read=s=>findTiles(s).map(t=>identify(s,t,refs)).filter(l=>l.length);
+  const exact=Math.abs(W/H-16/9)<.01?read(get(2560,1440)):[];if(exact.length>3)return exact;
+  const f=Math.min(1,1800/Math.max(W,H)),a=get(Math.round(W*f),Math.round(H*f)),g=findGrid(findTags(a));if(!g)return exact;
+  const z=Math.min(1/f,120/g.step),b=z>1.15||z<.85?get(Math.round(a.width*z),Math.round(a.height*z)):a,kx=b.width/a.width,ky=b.height/a.height;
+  const fine=b===a?g:findGrid(findTags(b)),ok=fine&&fine.c.length>=g.c.length*.8; // measured again on the sharper picture
+  const m=ok?fine.m:g.m.map((v,i)=>i<3?v*kx:i<6?v*ky:v),found=read(straighten(b,m,ok?fine.c:g.c));
+  return found.length>2&&found.length>exact.length?found:exact; // one or two hits in an odd picture are chance
+}
+// the Armory's "Standard" rows are sold to everyone, so seeing these there does not mean the schema is owned
+const STOCK=new Set(['consumables/patch-kit.e','consumables/shield-charge.e','consumables/os-debug.s','consumables/mechanic-s-kit.s','consumables/mercy-kit.e','equipment/smoke-grenade.s','equipment/ammo-crate.s','equipment/claymore-mine.s','weapons/hardline-pr.s','weapons/overrun-ar.s','weapons/retaliator-lmg.s','weapons/ce-tactical-sidearm.s','weapons/v11-punch.s','weapons/v22-volt-thrower.s','weapons/v17-flamethrower.s']);
+// the schemas a tile can be: several when they share a picture, none when nothing is close enough
+function identify(shot,t,refs){
+  const c=refs.filter(R=>t.y+R.h<(shot.bottom||1256)&&R.ids.some(x=>x.r===t.r)).map(R=>[score(shot,t,R),R]).sort((a,b)=>b[0]-a[0]);
+  if(!c.length)return[];
+  const top=c.filter(x=>x[0]>c[0][0]-.015),next=c[top.length]?.[0]??0;
+  if(c[0][0]<(t.dim?.5:.6)||(c[0][0]<.9&&c[0][0]-next<.12))return[];
+  return top.flatMap(x=>x[1].ids.filter(i=>i.r===t.r&&!STOCK.has(i.id)));
+}
+// sure = schemas to tick, pick = groups that look the same: n of them are owned but the picture cannot say which
+function sortFinds(shots){
+  const g=new Map();
+  for(const tiles of shots){const n=new Map();for(const ids of tiles){const k=ids.map(x=>x.id).join();n.set(k,[ids,(n.get(k)?.[1]||0)+1])}
+    for(const[k,[ids,c]]of n)g.set(k,[ids,Math.max(c,g.get(k)?.[1]||0)])} // the same row can be in two screenshots
+  const sure=[],pick=[];
+  for(const[ids,n]of g.values()){if(!ids.length)continue;if(n>=ids.length)sure.push(...ids);else pick.push({ids,n})}
+  return{sure:[...new Set(sure)],pick};
+}
+const pixels=(src,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h);return x.getImageData(0,0,w,h)};
+let refs;
+async function loadRefs(){
+  const m=new Map(),px={1:97,2:204,4:418};
+  for(const x of ALL){const p=pic(x.o,x.s);if(!p)continue;if(!m.has(p))m.set(p,{w:px[x.o.w],h:px[x.o.h],ids:[]});m.get(p).ids.push(x)}
+  await Promise.all([...m].map(async([p,R])=>{const i=new Image();i.src=`img/${p}.${p==='chip-red'?'svg':'webp'}`;await i.decode();R.v=prepare(pixels(i,i.naturalWidth,i.naturalHeight),R.w,R.h)}));
+  return[...m.values()];
+}
+// shots = the screenshots in the window; run goes up when it closes, so a running analysis knows to stop
+let shots=[],run=0,at=0;
+const step=s=>{$('scan').dataset.step=s;$('s-body').scrollTop=0;$('s-h').textContent='Auto tracker'};
+const cover=(id,on)=>{$(id).hidden=!on;$('s-main').inert=on};
+function openScan(){step('add');drawShots();$('scan').showModal();$('s-drop').focus()}
+function shutScan(){run++;shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];$('s-list').innerHTML='';$('s-now').removeAttribute('src');cover('s-view',false);cover('s-sure',false);$('scan').close()}
+function leaveScan(){if(!shots.length)return shutScan();cover('s-view',false);cover('s-sure',true);$('s-stay').focus()}
+const stay=()=>{cover('s-sure',false);$('s-h').focus()};
+function drawShots(){
+  const ok=shots.filter(s=>!s.err).length,bad=shots.length-ok;
+  $('s-shots').innerHTML=shots.map((s,i)=>`<div${s.err?' class="bad"':''}><button data-shot="${i}"${s.err?' disabled':''} aria-label="Enlarge ${esc(s.f.name)}"><img src="${s.w?s.url:'favicon.svg'}" alt=""><span>${s.err||esc(s.f.name)}</span></button><button data-drop="${i}" title="Remove" aria-label="Remove ${esc(s.f.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>`).join('');
+  $('s-note').textContent=shots.length?`${ok} ${ok===1?'screenshot':'screenshots'} ready.${bad?` ${bad} can\u2019t be used and will be skipped.`:''}`:'No screenshots yet.';
+  $('s-start').disabled=!ok;
+}
+async function addShots(files){
+  const me=run,add=[...files].filter(f=>!shots.some(s=>s.f.name===f.name&&s.f.size===f.size)).map(f=>({f,url:URL.createObjectURL(f)}));
+  await Promise.all(add.map(async s=>{const i=new Image();i.src=s.url;try{await i.decode();s.w=1}catch{s.err='Not an image'}}));
+  if(me!==run)return add.forEach(s=>URL.revokeObjectURL(s.url));
+  shots.push(...add);drawShots();
+}
+function enlarge(i){at=i;$('s-big').src=shots[i].url;cover('s-view',true);$('s-view').focus()}
+const unview=()=>{cover('s-view',false);($('s-shots').querySelector(`[data-shot="${at}"]`)||$('s-drop')).focus()};
+function dropShot(i){URL.revokeObjectURL(shots[i].url);shots.splice(i,1);drawShots();($('s-shots').querySelector(`[data-drop="${Math.min(i,shots.length-1)}"]`)||$('s-drop')).focus()}
+async function analyze(){
+  const me=++run,good=shots.filter(s=>!s.err),finds=[];let n=0;
+  step('work');$('s-h').focus();$('s-bar').style.setProperty('--w',0);$('s-now').src=good[0].url;$('s-note').textContent='Loading the item pictures\u2026';
+  try{refs=await(refs||loadRefs())}catch{refs=null;if(me===run){step('add');drawShots();$('s-note').textContent='The item pictures didn\u2019t load. Check your connection and try again.'}return}
+  for(const s of good){
+    if(me!==run)return;
+    $('s-now').src=s.url;$('s-note').textContent=`Reading screenshot ${finds.length+1} of ${good.length}. ${n} ${n===1?'item':'items'} found so far.`;
+    await new Promise(r=>setTimeout(r,60)); // lets the page draw before the heavy part
+    const b=await createImageBitmap(s.f),ids=readPicture(b.width,b.height,(w,h)=>pixels(b,w,h),refs);b.close();finds.push(ids);n+=ids.length;
+    $('s-bar').style.setProperty('--w',finds.length/good.length);
+  }
+  await new Promise(r=>setTimeout(r,350)); // the bar reaches the end
+  if(me===run)showFinds(finds);
+}
+function showFinds(finds){
+  const{sure,pick}=sortFinds(finds),fresh=ALL.filter(x=>sure.includes(x)&&S(x.id)!==1),had=sure.length-fresh.length,none=finds.filter(l=>!l.length).length;
+  const ask=pick.map(({ids,n})=>({ids:ids.filter(x=>S(x.id)!==1),n:n-ids.filter(x=>S(x.id)===1).length})).filter(p=>p.n>0);
+  const img=x=>{const p=pic(x.o,x.s);return`<img src="img/${p}.${p==='chip-red'?'svg':'webp'}" alt="">`};
+  const card=(x,on)=>`<label class="r-${x.r}">${on?img(x):''}<span>${esc(x.o.n)}<small>${RAR[x.r][0]}</small></span><input type="checkbox" value="${esc(x.id)}"${on?' checked':''}></label>`;
+  const total=fresh.length+ask.reduce((a,p)=>a+p.n,0);
+  step('done');$('s-h').textContent=total?'Found '+num(total):had?'Nothing new':'No Armory items found';$('s-h').focus();
+  $('s-list').innerHTML=(total?'':`<p>${had?`All ${had} schemas in these screenshots are already on your list.`:'The app couldn\u2019t read any items here. Try a sharper, straighter picture, or tick your schemas by hand in the list.'}</p>`)+
+    (ask.length?`<section><h3>Which ones do you own?</h3><p>These items share the same icon. Select the ones you own.</p>${ask.map(p=>`<fieldset class="s-ask" data-n="${p.n}"><div>${img(p.ids[0])}<p></p></div><div><h3>${esc(p.ids[0].s.ht)}, ${RAR[p.ids[0].r][0]}</h3><div class="s-grid">${p.ids.map(x=>card(x)).join('')}</div></div></fieldset>`).join('')}</section>`:'')+
+    (fresh.length?`<section><h3>Recognized</h3><p>Those items were successfully recognized. Remove selection in case of mistakes.${had?` ${had} more ${had===1?'is':'are'} already on your list.`:''}${none?` ${none} ${none===1?'screenshot':'screenshots'} had no items the app could read.`:''}</p><div class="s-grid s-all">${fresh.map(x=>card(x,1)).join('')}</div></section>`:'');
+  ticked();
+}
+const ticks=()=>[...$('s-list').querySelectorAll('input:checked')].map(i=>i.value);
+function ticked(){
+  const n=ticks().length;let left=0;
+  for(const f of document.querySelectorAll('.s-ask')){const c=f.querySelectorAll(':checked').length,d=c>=+f.dataset.n,p=f.querySelector('p');left+=!d;p.className=d?'ok':'';p.innerHTML=`<b>${c} of ${f.dataset.n}</b> picked`}
+  $('s-note').textContent=left?`${left} ${left===1?'group':'groups'} still to pick. You can skip them.`:'';
+  $('s-go').hidden=!$('s-list').querySelector('input');$('s-go').textContent='Add '+num(n);$('s-go').disabled=!n;
+}
+function addFinds(ids){
+  const old=ids.map(i=>[i,marks[i]||{s:0,t:0}]);undo.push(old);putAll(ids.map(i=>[i,{s:1,t:Date.now()}]));toast(num(ids.length)+' marked as owned',true);
+}
+function putAll(l){for(const[i,m]of l)marks[i]={...m};save(l.map(x=>x[0]));draw()}
+
 
 // ---------- controls ----------
 $('rar').innerHTML=Object.keys(RAR).reverse().map(r=>`<button id="r-${r}" class="r-${r}" data-r="${r}" aria-pressed="false"></button>`).join('');
@@ -521,17 +843,35 @@ document.addEventListener('click',e=>{
   else if(d.v){view=d.v;if(d.reset)rar='';$('q').value='';go();top0()}
   else if(d.g){group=+d.g;$('q').value='';go();top0()}
   else if(d.r){rar=rar===d.r?'':d.r;go();top0()}
-  else if(d.rm){const c=custom[d.rm];delete custom[d.rm];local();build();MAP=byId();draw();db?.doc('custom/'+d.rm).delete().catch(()=>say('Not saved online',true));toast('Removed '+c.name)}
+  else if(d.rm){const c=custom[d.rm];delete custom[d.rm];gone[d.rm]=Date.now();save();redraw();toast('Removed '+c.name)}
   else if(b.id==='add'||d.add)openAdd();
-  else if(b.id==='export')exportList();
-  else if(b.id==='import')$('file').click();
-  else if(b.id==='a-no')$('dlg').close();
+  else if(b.id==='export'){$('join').close();exportList()}
+  else if(b.id==='import'){$('join').close();$('file').click()}
+  else if(b.id==='a-no'||b.id==='a-x')$('dlg').close();
+  else if(b.id==='y-open'){tell();$('y-code').value='';drawLink();$('join').showModal()}
+  else if(b.id==='y-new')newCode();
+  else if(b.id==='y-no')$('join').close();
+  else if(b.id==='y-copy')navigator.clipboard.writeText(shown5(link.code)).then(()=>{b.textContent='Copied'},()=>tell('Couldn\u2019t copy. Select the code and copy it by hand.',true));
+  else if(b.id==='y-off')$('y-sure').showModal();
+  else if(b.id==='y-stay')$('y-sure').close();
+  else if(b.id==='y-stop'){$('y-sure').close();if(!link)return;const c=shown5(link.code);link=null;local();drawLink();$('y-new').focus();tell('Stopped syncing. Your list stays on this device. Your code was '+c+'.')}
+  else if(b.id==='auto')openScan();
+  else if(b.id==='s-drop')$('shots').click();
+  else if(d.shot)enlarge(+d.shot);
+  else if(d.drop)dropShot(+d.drop);
+  else if(b.id==='s-view')unview();
+  else if(b.id==='s-start')analyze();
+  else if(b.id==='s-back'){step('add');drawShots()}
+  else if(b.id==='s-no')leaveScan();
+  else if(b.id==='s-stay')stay();
+  else if(b.id==='s-quit')shutScan();
+  else if(b.id==='s-go'){const l=ticks();shutScan();addFinds(l)}
   else if(b.id==='clear'){$('q').value='';draw();$('q').focus()}
 });
 document.addEventListener('contextmenu',e=>{const b=e.target.closest('.seg');if(!b)return;e.preventDefault();mark(b.dataset.id,S(b.dataset.id)===2?0:2)});
 $('q').addEventListener('input',()=>{draw();top0()});
 document.addEventListener('keydown',e=>{
-  if($('dlg').open)return;const q=$('q'),inQ=document.activeElement===q;
+  if($('dlg').open||$('scan').open||$('join').open)return;const q=$('q'),inQ=document.activeElement===q;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!(inQ&&q.value)){e.preventDefault();unDo()}
   else if(e.key==='Escape'){q.value='';draw();q.focus();top0()}
   else if(inQ&&/^Page(Up|Down)$/.test(e.key))$('main').scrollBy(0,(e.key==='PageDown'?.9:-.9)*$('main').clientHeight);
@@ -547,15 +887,31 @@ $('form').addEventListener('submit',e=>{
   const err=m=>{$('adderr').textContent=m;$('adderr').hidden=false;$('a-name').focus()};
   if(!slug(name))return err('Enter the schema\u2019s name.');
   const id=sec+'/'+slug(name)+'.'+r;if(MAP.has(id))return err('That name and rarity is already on the list.');
-  const cid=sec+'.'+slug(name)+'.'+r;custom[cid]={name,sec,rar:r};local();build();MAP=byId();$('dlg').close();
-  db?.doc('custom/'+cid).set({name,sec,rar:r}).catch(()=>say('Not saved online',true));
-  $('q').value=name;draw();toast('Added '+name+'. Click it when you collect it.');
+  const cid=sec+'.'+slug(name)+'.'+r;custom[cid]={name,sec,rar:r,u:Date.now()};save();build();MAP=byId();$('dlg').close();
+  $('q').value=name;draw();toast('Added '+name+'. Click it once you own it.');
 });
+$('join').addEventListener('submit',e=>{e.preventDefault();join()});
+// catch up when coming back to the page or online, and follow changes made in another tab
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncUp()});addEventListener('online',()=>syncUp());
+addEventListener('storage',e=>{if(e.key===LS){load();redraw();drawLink();if(link)say()}});
 $('file').addEventListener('change',async e=>{const i=e.target,f=i.files[0];if(!f)return;const t=await f.text().catch(()=>'');i.value='';importList(t)});
+$('shots').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';addShots(f)});
+// Escape steps back one layer and never closes the window by itself
+$('scan').addEventListener('cancel',e=>{if(e.target===$('scan'))e.preventDefault()});
+// browsers may force a dialog shut on a repeated Escape; with work in it, it comes straight back
+$('scan').addEventListener('close',()=>{if(shots.length){$('scan').showModal();leaveScan()}});
+document.addEventListener('keydown',e=>{if(!$('scan').open)return;
+  if(e.key==='Escape'){e.preventDefault();if(!$('s-view').hidden)unview();else if(!$('s-sure').hidden)stay();else leaveScan()}});
+// a file dropped anywhere on the page would otherwise open in place of the app
+for(const t of ['dragover','dragleave','drop'])document.addEventListener(t,e=>{
+  if(!$('scan').open||!e.dataTransfer?.types.includes('Files'))return;e.preventDefault();
+  const on=$('scan').dataset.step==='add'&&$('s-view').hidden&&$('s-sure').hidden;$('scan').classList.toggle('drag',on&&t==='dragover');
+  if(on&&t==='drop')addShots(e.dataTransfer.files)});
+$('s-list').addEventListener('change',ticked);
 function start(st){
-  try{const l=JSON.parse(localStorage.getItem(LS)||'{}');marks=l.marks||{};custom=l.custom||{};(l.pend||[]).forEach(i=>marks[i]&&queue(i))}catch{}
+  load();
   if(st&&typeof st==='object'){view=st.view||view;group=st.group??group;rar=st.rar||'';$('q').value=st.q||''}
-  build();MAP=byId();go();connect();
+  build();MAP=byId();go();drawLink();syncUp();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,group,rar,q:$('q').value}));
 hot?.ready?hot.ready(start):start(hot?.data);
